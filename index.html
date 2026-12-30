@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>CRz Créditos</title>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--tx:#0f172a;--mu:#64748b;--pr:#1d4ed8;--pr2:#3b82f6;--ok:#16a34a;--okb:#dcfce7;--er:#dc2626;--erb:#fee2e2;--wa:#d97706;--wab:#fef3c7;--bd:#e2e8f0;--sh:0 2px 10px rgba(15,23,42,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-m=light]){--bg:#0b1220;--card:#131c2e;--tx:#e7eef9;--mu:#93a4bf;--pr:#60a5fa;--pr2:#1d4ed8;--okb:#12351f;--erb:#3b1616;--wab:#3a2c0c;--bd:#1e2a44;--sh:none}}
+:root[data-m=dark]{--bg:#0b1220;--card:#131c2e;--tx:#e7eef9;--mu:#93a4bf;--pr:#60a5fa;--pr2:#1d4ed8;--okb:#12351f;--erb:#3b1616;--wab:#3a2c0c;--bd:#1e2a44;--sh:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{position:relative;background:linear-gradient(135deg,var(--h1,#1d4ed8),var(--h2,#3b82f6));color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 26px 26px}
+header h1{margin:0;font-size:20px;letter-spacing:.3px}header small{opacity:.85}
+main{padding:0 14px;margin-top:-14px;max-width:640px;margin-inline:auto}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--sh);border:1px solid var(--bd)}
+.nav{display:flex;align-items:center;gap:8px}
+.nav button{width:42px;height:42px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:20px}
+.nav input{flex:1;text-align:center;font-size:18px;font-weight:700}
+input,select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.dia{text-align:center;color:var(--mu);margin-top:6px;text-transform:capitalize}
+.kpi{display:flex;gap:10px}.kpi div{flex:1}.kpi small{color:var(--mu);display:block}.kpi b{font-size:22px}
+.big{width:100%;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--pr2),var(--pr));color:#fff;font-size:17px;font-weight:700;box-shadow:0 6px 16px var(--sg,rgba(29,78,216,.35))}
+body.dark-fix .big{color:#06122e}
+@media(prefers-color-scheme:dark){.big{color:#06122e}}
+.big:disabled{opacity:.45;box-shadow:none}
+.row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--bd)}.row:last-child{border:0}
+.row .n{flex:1;min-width:0}.row .n b{display:block}.row .n small{color:var(--mu)}
+.chip{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}
+.c-ok{background:var(--okb);color:var(--ok)}.c-no{background:var(--erb);color:var(--er)}.c-pe{background:var(--wab);color:var(--wa)}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 11px;font-weight:600;font-size:13px}
+.btn.rev{color:var(--er);border-color:var(--er)}.btn.cob{color:var(--ok);border-color:var(--ok)}
+.sun{background:var(--wab);color:var(--wa);padding:10px 12px;border-radius:12px;margin-bottom:10px;font-weight:600}
+details summary{font-weight:700;cursor:pointer;padding:2px 0}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin:7px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pr2),var(--pr))}
+.sp{display:flex;justify-content:space-between;color:var(--mu);font-size:13px}
+h3{margin:4px 0 10px;font-size:16px}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.tabs button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:12px;padding:6px 0;border-radius:12px}
+.tabs button span{display:block;font-size:20px}.tabs button.on{color:var(--pr);font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+.hid{display:none}.nt{color:var(--mu);font-size:13px;line-height:1.5;margin-bottom:12px}.lb{display:block;color:var(--mu);font-size:13px}.lb input{margin-top:4px;color:var(--tx)}.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}.lock{position:fixed;inset:0;background:linear-gradient(135deg,var(--h1,#1d4ed8),var(--h2,#3b82f6));z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:12px;padding:20px;text-align:center}.lock input{max-width:230px;text-align:center;font-size:28px;letter-spacing:10px;color:#0f172a;background:#fff}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sheet textarea{margin-top:4px}.ok{color:var(--ok)}.kg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kg small{color:var(--mu);display:block}.kg b{font-size:17px}.x{border:0;background:none;color:var(--er);font-size:18px;padding:4px 8px}.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--card);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}.sheet label{display:block;margin-bottom:10px;color:var(--mu);font-size:13px}.sheet label input,.sheet label select{margin-top:4px;color:var(--tx)}.sheet .chk{display:flex;gap:8px;align-items:center;color:var(--tx);font-size:15px}.sheet .chk input{width:auto;margin:0}.sm{padding:5px 9px;font-size:12px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mt{margin-top:10px}
+#bk{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top));background:rgba(255,255,255,.22);color:#fff;border:0;border-radius:12px;padding:8px 14px;font:inherit;font-weight:700;font-size:14px}
+.swr{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}.sw{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--mu);font:inherit;font-size:11px;width:64px;padding:0}.sw i{display:block;width:46px;height:46px;border-radius:50%;border:3px solid var(--bd)}.sw.on i{border-color:var(--tx);box-shadow:0 0 0 2px var(--card) inset}.sw.on{color:var(--tx);font-weight:700}
+</style>
+</head>
+<body>
+<header><h1>CRz Créditos</h1><small id="sub"></small><button id="bk" class="hid" onclick="back()">‹ Volver</button></header>
+<main id="app"></main>
+<nav class="tabs" id="tabs"></nav>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const Gs=n=>'Gs. '+Math.round(n).toLocaleString('de-DE');
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fmt=s=>s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4);
+const dt=s=>new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));
+const addD=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const uid=()=>Math.random().toString(36).slice(2,9);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+function mask(e){let v=e.target.value.replace(/\D/g,'').slice(0,8);if(v.length>4)v=v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4);else if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);e.target.value=v}
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const fmtN=n=>{const s=String(n??'').replace(/\D/g,'');return s?s.replace(/\B(?=(\d{3})+(?!\d))/g,'.'):''};
+function openForm(t,fs,ok,init){
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<div class="sheet"><h3>${t}</h3>${fs.map(f=>f.t==='note'?`<div class="nt">${f.html}</div>`:f.t==='chk'?`<label class="chk"><input type="checkbox" id="f_${f.k}" ${f.v?'checked':''}> ${f.l}</label>`:f.t==='sel'?`<label>${f.l}<select id="f_${f.k}">${f.o.map(o=>`<option value="${o[0]}" ${o[0]==f.v?'selected':''}>${o[1]}</option>`).join('')}</select></label>`:`<label>${f.l}<input id="f_${f.k}" value="${f.t==='d'&&f.v?fmt(f.v):f.t==='n'&&f.v?fmtN(f.v):(f.v??'')}" ${f.t==='d'?'inputmode="numeric" placeholder="dd/mm/aaaa" oninput="mask(event)"':f.t==='n'?'inputmode="numeric" oninput="this.value=fmtN(this.value)"':''}></label>`).join('')}
+  <div class="g2 mt"><button class="btn" id="fx">Cancelar</button><button class="big" id="fo" style="padding:11px">Guardar</button></div></div>`;
+  document.body.appendChild(m);
+  if(init)init(m);
+  m.querySelector('#fx').onclick=()=>m.remove();
+  m.querySelector('#fo').onclick=()=>{const r={};for(const f of fs){if(f.t==='note')continue;const e=m.querySelector('#f_'+f.k);let v=f.t==='chk'?e.checked:e.value.trim();
+    if(f.t==='n')v=parseInt(v.replace(/\D/g,''))||0;
+    if(f.t==='d'){const x=v.match(/^(\d\d)\/(\d\d)\/(\d{4})$/);const s=x&&`${x[3]}-${x[2]}-${x[1]}`;if(!s||iso(dt(s))!==s)return toast('Fecha inválida (dd/mm/aaaa)');v=s}
+    r[f.k]=v}
+    if(ok(r)!==false)m.remove()};
+}
+/* ===== Respaldo en Google Drive ===== */
+const K_CID='crz_gcid',K_LB='crz_personal_lastbackup',K_SNZ='crz_personal_snooze',K_ASK='crz_personal_askb';
+const ls={g:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const gcid=()=>ls.g(K_CID),lastB=()=>ls.g(K_LB);
+let gTok=null,gExp=0;
+function loadGIS(){return new Promise((res,rej)=>{if(window.google&&google.accounts)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=res;s.onerror=()=>rej(new Error('sin conexión'));document.head.appendChild(s)})}
+async function gToken(){
+  if(gTok&&Date.now()<gExp)return gTok;
+  await loadGIS();
+  return new Promise((res,rej)=>{
+    const tc=google.accounts.oauth2.initTokenClient({client_id:gcid(),scope:'https://www.googleapis.com/auth/drive.file',
+      callback:r=>{if(r.error)return rej(new Error(r.error));gTok=r.access_token;gExp=Date.now()+(r.expires_in-60)*1000;res(gTok)},
+      error_callback:e=>rej(new Error(e.type||'cancelado'))});
+    tc.requestAccessToken();
+  });
+}
+const FN='crz-personal-respaldo.json';
+async function driveFind(H){
+  const r=await fetch('https://www.googleapis.com/drive/v3/files?fields=files(id,modifiedTime)&q='+encodeURIComponent(`name='${FN}' and trashed=false`),{headers:H});
+  if(!r.ok)throw new Error('Drive '+r.status);
+  return ((await r.json()).files||[])[0];
+}
+async function backupDrive(){
+  if(!gcid()){toast('Primero pegá el ID de cliente de Google en Ajustes');go('aj');return false}
+  try{
+    toast('Conectando con Google Drive…');
+    const H={Authorization:'Bearer '+await gToken()},f=await driveFind(H),b='crzb'+uid();
+    const body=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(f?{}:{name:FN})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(S)}\r\n--${b}--`;
+    const r=await fetch('https://www.googleapis.com/upload/drive/v3/files'+(f?'/'+f.id:'')+'?uploadType=multipart',{method:f?'PATCH':'POST',headers:{...H,'Content-Type':'multipart/related; boundary='+b},body});
+    if(!r.ok)throw new Error('Drive '+r.status);
+    ls.s(K_LB,today());toast('✅ Copia guardada en Google Drive');if(view==='aj')render();return true;
+  }catch(e){toast('No se pudo respaldar: '+e.message);return false}
+}
+async function restoreDrive(){
+  if(!gcid())return toast('Primero pegá el ID de cliente de Google');
+  try{
+    const H={Authorization:'Bearer '+await gToken()},f=await driveFind(H);
+    if(!f)return toast('No hay copia en Drive todavía');
+    if(!confirm('Se reemplazarán los datos de este teléfono por la copia de Drive del '+fmt(iso(new Date(f.modifiedTime)))+'. ¿Continuar?'))return;
+    const r=await fetch('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media',{headers:H});
+    if(!r.ok)throw new Error('Drive '+r.status);
+    const d=await r.json();if(!d.cr||!d.pg)throw new Error('archivo no válido');
+    S=d;load2();save();render();toast('Copia restaurada desde Drive');
+  }catch(e){toast('No se pudo restaurar: '+e.message)}
+}
+function modal(html){const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="sheet">'+html+'</div>';document.body.appendChild(m);return m}
+function askBackup(){
+  if(ls.g(K_ASK)==='0'||lastB()===today()||ls.g(K_SNZ)===today())return;
+  const ult=lastB()?fmt(lastB()):'nunca';
+  const m=modal(`<h3>💾 Copia de seguridad</h3><div class="nt">Hoy todavía no respaldaste tus datos. Última copia: <b>${ult}</b>.<br>${gcid()?'Se guardará en tu Google Drive.':'Aún no conectaste Google Drive: se descargará un archivo.'}</div>
+  <button class="big" id="bk1">Respaldar ahora</button><div class="g2 mt"><button class="btn" id="bk2">Más tarde</button><button class="btn" id="bk3">Hoy no</button></div>`);
+  m.querySelector('#bk1').onclick=async()=>{m.remove();if(gcid())await backupDrive();else{exportar();ls.s(K_LB,today())}};
+  m.querySelector('#bk2').onclick=()=>m.remove();
+  m.querySelector('#bk3').onclick=()=>{ls.s(K_SNZ,today());m.remove()};
+}
+function saveCid(v){ls.s(K_CID,v.trim());gTok=null;toast(v.trim()?'ID guardado':'ID borrado')}
+function toggleAsk(on){ls.s(K_ASK,on?'1':'0')}
+
+/* ===== PIN ===== */
+const K_PIN='crz_personal_pin',K_PLEN='crz_personal_pinlen';
+async function sha(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('crz|'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const ch of 'crz|'+s)h=(h*31+ch.charCodeAt(0))|0;return 'x'+h}}
+function pinCard(){
+  const on=!!ls.g(K_PIN);
+  return `<div class="card"><h3>🔒 PIN de acceso</h3><div class="sp">${on?'La app pide el PIN al abrirla y después de 2 minutos fuera de ella.':'Protegé la app con un PIN de 4 a 6 dígitos.'} Es un bloqueo de pantalla: no cifra los datos guardados.</div>
+  <div class="g2 mt">${on?`<button class="btn" onclick="pinDlg('cambiar')">Cambiar PIN</button><button class="btn rev" onclick="pinDlg('quitar')">Quitar PIN</button>`:`<button class="big" style="grid-column:span 2;padding:12px;font-size:15px" onclick="pinDlg('nuevo')">Activar PIN</button>`}</div></div>`;
+}
+function pinDlg(modo){
+  const need=modo!=='nuevo',inp=(id,l)=>`<label>${l}<input id="${id}" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label>`;
+  const m=modal(`<h3>${{nuevo:'Activar PIN',cambiar:'Cambiar PIN',quitar:'Quitar PIN'}[modo]}</h3>${need?inp('p0','PIN actual'):''}${modo!=='quitar'?inp('p1','PIN nuevo (4 a 6 dígitos)')+inp('p2','Repetir PIN nuevo'):''}
+  <div class="g2 mt"><button class="btn" id="px">Cancelar</button><button class="big" id="po" style="padding:11px">Guardar</button></div>`);
+  m.querySelector('#px').onclick=()=>m.remove();
+  m.querySelector('#po').onclick=async()=>{
+    if(need&&await sha(m.querySelector('#p0').value)!==ls.g(K_PIN))return toast('PIN actual incorrecto');
+    if(modo==='quitar'){ls.s(K_PIN,'');ls.s(K_PLEN,'');m.remove();render();return toast('PIN quitado')}
+    const a=m.querySelector('#p1').value,b=m.querySelector('#p2').value;
+    if(!/^\d{4,6}$/.test(a))return toast('El PIN debe tener 4 a 6 dígitos');
+    if(a!==b)return toast('Los PIN no coinciden');
+    ls.s(K_PIN,await sha(a));ls.s(K_PLEN,String(a.length));m.remove();render();toast('PIN guardado');
+  };
+}
+let locked=false,hiddenAt=0;
+function lock(cb){
+  if(locked||!ls.g(K_PIN))return;locked=true;
+  const len=+ls.g(K_PLEN)||4,d=document.createElement('div');d.className='lock';
+  d.innerHTML=`<div style="font-size:46px">🔒</div><h2 style="margin:0">CRz Créditos</h2><div>Ingresá tu PIN</div><input id="lp" type="password" inputmode="numeric" maxlength="${len}" autocomplete="off"><div id="lm" style="min-height:20px"></div><button class="btn" id="lf" style="background:transparent;color:#fff;border-color:#fff">Olvidé mi PIN</button>`;
+  document.body.appendChild(d);const i=d.querySelector('#lp');setTimeout(()=>i.focus(),150);
+  let fails=0,block=0;
+  i.oninput=async()=>{
+    if(i.value.length<len)return;
+    if(Date.now()<block){i.value='';return}
+    if(await sha(i.value)===ls.g(K_PIN)){d.remove();locked=false;cb&&cb()}
+    else{fails++;i.value='';d.querySelector('#lm').textContent=fails>=5?'Demasiados intentos. Esperá 30 segundos.':'PIN incorrecto';if(fails>=5){block=Date.now()+30000;fails=0}}
+  };
+  d.querySelector('#lf').onclick=()=>{
+    if(!confirm('Se borrarán los datos de este teléfono y no se podrán recuperar salvo desde tu copia de Drive o archivo. ¿Continuar?'))return;
+    try{localStorage.removeItem(KEY)}catch(e){}ls.s(K_PIN,'');ls.s(K_PLEN,'');location.reload();
+  };
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(ls.g(K_PIN)&&hiddenAt&&Date.now()-hiddenAt>120000)lock()});
+
+/* ===== Instalación ===== */
+let dip=null;
+const K_NOINST='crz_personal_noinst';
+const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent||'');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(view==='aj'||view==='ini')render()});
+addEventListener('appinstalled',()=>{dip=null;toast('✅ App instalada');render()});
+async function instalar(){
+  if(dip){dip.prompt();try{await dip.userChoice}catch(e){}dip=null;render();return}
+  const m=modal(`<h3>📲 Instalar CRz Créditos</h3><div class="sp" style="line-height:1.7">${isIOS()
+   ?'1. Tocá el botón <b>Compartir</b> (cuadrado con flecha) de Safari.<br>2. Elegí <b>Añadir a pantalla de inicio</b>.<br>3. Confirmá con <b>Añadir</b>.'
+   :'1. Abrí el menú <b>⋮</b> de tu navegador (arriba a la derecha).<br>2. Tocá <b>Instalar app</b> o <b>Añadir a la pantalla de inicio</b>.<br>3. Confirmá.<br><br>Si no aparece la opción, abrí esta página directamente en Chrome.'}</div><button class="big mt" id="ix">Entendido</button>`);
+  m.querySelector('#ix').onclick=()=>m.remove();
+}
+function instalarCard(){
+  if(isStandalone())return `<div class="card"><h3>📲 App instalada</h3><div class="sp">Estás usando CRz Créditos como app en tu celular. ✅</div></div>`;
+  return `<div class="card"><h3>📲 Instalar en tu celular</h3><div class="sp">Se agrega a tu pantalla de inicio con su propio ícono y funciona sin conexión.</div><button class="big mt" onclick="instalar()">Instalar app</button></div>`;
+}
+function bannerInstalar(){
+  if(isStandalone()||ls.g(K_NOINST)==='1'||!(dip||isIOS()))return '';
+  return `<div class="card" style="border-color:var(--pr)"><div class="row" style="border:0;padding:0"><div class="n"><b>📲 Instalá la app en tu celular</b><small>Acceso directo, pantalla completa y sin conexión</small></div><button class="btn sm cob" onclick="instalar()">Instalar</button><button class="x" onclick="ls.s(K_NOINST,'1');render()">✕</button></div></div>`;
+}
+/* ===== Navegación: botón Volver + gesto atrás del teléfono ===== */
+const NAVST=[];let exitArm=false;
+function go(v,f){
+  if(v===view&&(!f||f===fecha)){render();scrollTo(0,0);return}
+  NAVST.push({v:view,f:fecha});if(NAVST.length>40)NAVST.shift();
+  view=v;if(f)fecha=f;render();scrollTo(0,0)}
+function back(){
+  const m=document.querySelectorAll('.modal');if(m.length){m[m.length-1].remove();return true}
+  const p=NAVST.pop();if(!p)return false;
+  view=p.v;fecha=p.f;render();scrollTo(0,0);return true}
+try{history.pushState({s:1},'');addEventListener('popstate',()=>{
+  if(back()){exitArm=false;history.pushState({s:1},'');return}
+  if(exitArm){exitArm=false;history.back();return}
+  exitArm=true;toast('Tocá atrás otra vez para salir');setTimeout(()=>{exitArm=false},2000);history.pushState({s:1},'')})}catch(e){}
+/* ===== Temas y feriados ===== */
+const K_TH='crz_personal_theme',K_MD='crz_personal_mode',TC0=(document.querySelector('meta[name=theme-color]')||{}).content||'#0f766e';
+const TEMAS=[['def','Predeterminado','#1d4ed8','#3b82f6',null,null],['esm','Esmeralda','#047857','#10b981','#34d399','#047857'],['ind','Índigo','#4338ca','#6366f1','#a5b4fc','#4338ca'],['vio','Violeta','#7e22ce','#a855f7','#c084fc','#7e22ce'],['ros','Rosa','#be185d','#ec4899','#f472b6','#be185d'],['roj','Rojo','#b91c1c','#ef4444','#f87171','#b91c1c'],['nar','Naranja','#c2410c','#f97316','#fb923c','#c2410c'],['gra','Grafito','#334155','#64748b','#94a3b8','#334155']];
+const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+function aplicarTema(){
+  const r=document.documentElement,id=ls.g(K_TH),md=ls.g(K_MD)||'auto',t=TEMAS.find(x=>x[0]===id);
+  if(md==='auto')r.removeAttribute('data-m');else r.setAttribute('data-m',md);
+  ['--pr','--pr2','--h1','--h2','--sg'].forEach(k=>r.style.removeProperty(k));
+  const dark=md==='dark'||(md==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches),mt=document.querySelector('meta[name=theme-color]');
+  if(t&&t[4]){r.style.setProperty('--pr',dark?t[4]:t[2]);r.style.setProperty('--pr2',dark?t[5]:t[3]);r.style.setProperty('--h1',t[2]);r.style.setProperty('--h2',t[3]);r.style.setProperty('--sg',hexA(t[2],.35));if(mt)mt.content=t[2]}
+  else if(mt)mt.content=TC0}
+try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',aplicarTema)}catch(e){}
+aplicarTema();
+function setTema(id){ls.s(K_TH,id);aplicarTema();render()}
+function setModo(m){ls.s(K_MD,m);aplicarTema();render()}
+function cardTema(){
+  const id=ls.g(K_TH)||'def',md=ls.g(K_MD)||'auto',mb=(k,t)=>`<button class="btn sm" style="${md===k?'background:var(--pr);color:#fff;border-color:var(--pr)':''}" onclick="setModo('${k}')">${t}</button>`;
+  return `<div class="card"><h3>🎨 Apariencia</h3><div class="nt" style="margin-bottom:6px">Elegí la paleta de colores y el modo. Se guarda solo en este teléfono.</div>
+  <div class="swr">${TEMAS.map(t=>`<button class="sw ${t[0]===id?'on':''}" onclick="setTema('${t[0]}')"><i style="background:linear-gradient(135deg,${t[2]},${t[3]})"></i>${t[1]}</button>`).join('')}</div>
+  <div class="chips mt">${mb('auto','Automático')}${mb('light','Claro')}${mb('dark','Oscuro')}</div></div>`}
+/* ===== Créditos personales: datos ===== */
+const KEY='crz_personal_v1',APPN='CRz Créditos';
+const FREC={d:['Diaria','diaria'],s:['Semanal','semanal'],q:['Quincenal','quincenal'],m:['Mensual','mensual']};
+const MET={E:'Efectivo',T:'Transferencia'},MIC={E:'💵',T:'🏦'};
+let fecha=null;let S,view='ini',curCr=null;
+const today=()=>iso(new Date());
+function seed(){return {v:1,ini:{E:0,B:0},cl:[],cr:[],pg:[],mv:[],cc:[],cfg:{tr:''}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('No se pudo guardar')}}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(!S||!S.cr){S=seed();save()}else{const d=seed();let ch=0;for(const k in d)if(S[k]===undefined){S[k]=d[k];ch=1}if(ch)save()}}
+const cget=id=>S.cr.find(c=>c.id===id),clget=id=>S.cl.find(c=>c.id===id),cnom=c=>(clget(c.cl)||{n:'(sin nombre)'}).n;
+const sumA=(a,f)=>a.reduce((x,y)=>x+f(y),0);
+/* ----- fechas de cuotas ----- */
+const addM=(s,k)=>{const d0=+s.slice(8,10),x=new Date(+s.slice(0,4),+s.slice(5,7)-1+k,1),last=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(d0,last));return iso(x)};
+const sigDia=(f,sd)=>{let x=addD(f,1);if(sd&&dt(x).getDay()===0)x=addD(x,1);return x};
+function primera(f0,fr,sd){return fr==='d'?sigDia(f0,sd):fr==='s'?addD(f0,7):fr==='q'?addD(f0,15):addM(f0,1)}
+function cuotasDe(c){
+  const out=[];let f=c.prim;
+  for(let k=0;k<c.n;k++){
+    if(k>0)f=c.frec==='d'?sigDia(f,c.sd):c.frec==='s'?addD(c.prim,7*k):c.frec==='q'?addD(c.prim,15*k):addM(c.prim,k);
+    out.push({k:k+1,f,m:k<c.n-1?c.cuota:c.total-c.cuota*(c.n-1)});
+  }
+  return out;
+}
+const pagado=c=>sumA(S.pg.filter(p=>p.cr===c.id),p=>p.m);
+const difD=(a,b)=>Math.round((dt(a)-dt(b))/864e5);
+function est(c){
+  const q=cuotasDe(c),pag=pagado(c),saldo=Math.max(c.total-pag,0),t=today();let rem=pag;
+  q.forEach(x=>{x.pag=Math.min(x.m,Math.max(rem,0));rem-=x.pag;x.st=x.pag>=x.m?'ok':x.f<t?'venc':x.f===t?'hoy':'pend'});
+  const prox=q.find(x=>x.pag<x.m),vencidas=q.filter(x=>x.st==='venc');
+  return {q,pag,saldo,prox,saldado:saldo<=0,nOk:q.filter(x=>x.st==='ok').length,
+    atraso:vencidas.length?difD(t,vencidas[0].f):0,nVenc:vencidas.length,vencido:sumA(vencidas,x=>x.m-x.pag),
+    interesCob:c.total?Math.round(pag*(c.total-c.monto)/c.total):0,
+    capCalle:c.total?Math.round(c.monto*saldo/c.total):0};
+}
+/* ----- cajas ----- */
+function efecto(x){const m=x.m;switch(x.t){case 'ap':case 'aj':return x.met==='E'?[m,0]:[0,m];case 'rt':case 'gs':return x.met==='E'?[-m,0]:[0,-m];case 'dep':return [-m,m];case 'ext':return [m,-m]}return [0,0]}
+const MVN={ap:'Aporte de capital',rt:'Retiro',gs:'Gasto',dep:'Depósito de efectivo en el banco',ext:'Extracción del banco a efectivo',aj:'Ajuste'};
+function ledger(){
+  const L=[];
+  S.cr.forEach(c=>{if(!c.pre)L.push({f:c.f0,ts:c.ts||0,txt:'Préstamo a '+cnom(c),met:c.met,dE:c.met==='E'?-c.monto:0,dB:c.met==='T'?-c.monto:0,k:'cr',id:c.id})});
+  S.pg.forEach(p=>{const c=cget(p.cr);L.push({f:p.f,ts:p.ts||0,txt:'Pago de '+(c?cnom(c):'—')+(p.nota?' · '+p.nota:''),met:p.met,dE:p.met==='E'?p.m:0,dB:p.met==='T'?p.m:0,k:'pg',id:p.id})});
+  S.mv.forEach(x=>{const e=efecto(x);L.push({f:x.f,ts:x.ts||0,txt:MVN[x.t]+(x.nota?' · '+x.nota:''),met:x.t==='dep'||x.t==='ext'?'':x.met,dE:e[0],dB:e[1],k:'mv',id:x.id})});
+  return L.sort((a,b)=>b.f.localeCompare(a.f)||b.ts-a.ts);
+}
+function cajas(){let E=S.ini.E||0,B=S.ini.B||0;ledger().forEach(x=>{E+=x.dE;B+=x.dB});return {E,B}}
+/* ===== Acciones ===== */
+const lastMet=()=>ls.g('crz_personal_lm')||'E';
+function cobrar(id,mIni){
+  const c=cget(id),e=est(c);if(e.saldado)return toast('Este crédito ya está saldado');
+  const sug=mIni||(e.vencido||(e.prox?e.prox.m-e.prox.pag:0));
+  openForm('Registrar pago · '+esc(cnom(c)),[
+    {t:'note',html:`Saldo actual: <b>${Gs(e.saldo)}</b>${e.prox?` · próxima cuota ${fmt(e.prox.f)} (${Gs(e.prox.m-e.prox.pag)})`:''}`},
+    {k:'m',l:'Monto recibido (Gs.)',t:'n',v:sug},{k:'f',l:'Fecha',t:'d',v:today()},
+    {k:'met',l:'¿Cómo pagó?',t:'sel',o:[['E','💵 Efectivo'],['T','🏦 Transferencia']],v:lastMet()},
+    {k:'nota',l:'Nota (n.º de comprobante, opcional)',t:'s'}],r=>{
+    if(!r.m){toast('Ingresá el monto');return false}
+    if(r.m>e.saldo){toast('El pago supera el saldo ('+Gs(e.saldo)+')');return false}
+    S.pg.push({id:uid(),cr:id,f:r.f,m:r.m,met:r.met,nota:r.nota,ts:Date.now()});ls.s('crz_personal_lm',r.met);save();render();
+    toast('Pago registrado · '+MET[r.met]+(est(c).saldado?' · ¡crédito saldado!':''))});
+}
+function delPago(id){if(!confirm('¿Eliminar este pago? La caja se ajusta sola.'))return;S.pg=S.pg.filter(p=>p.id!==id);save();render()}
+function delMov(id){if(!confirm('¿Eliminar este movimiento?'))return;S.mv=S.mv.filter(p=>p.id!==id);save();render()}
+function nuevoCredito(){
+  const hoy=today(),clOpts=[['','➕ Cliente nuevo'],...S.cl.map(c=>[c.id,c.n])];
+  openForm('Nuevo crédito',[
+    {k:'cl',l:'Cliente',t:'sel',o:clOpts,v:''},{k:'nn',l:'Nombre del cliente nuevo',t:'s'},{k:'tel',l:'WhatsApp del cliente nuevo (opcional)',t:'s'},
+    {k:'monto',l:'Monto prestado (Gs.)',t:'n'},{k:'pct',l:'Interés total (%)',t:'s',v:'10'},{k:'n',l:'Cantidad de cuotas',t:'n',v:'1'},
+    {k:'frec',l:'Frecuencia',t:'sel',o:Object.keys(FREC).map(k=>[k,FREC[k][0]]),v:'m'},
+    {k:'f0',l:'Fecha de entrega',t:'d',v:hoy},{k:'prim',l:'Fecha de la primera cuota',t:'d',v:addM(hoy,1)},
+    {k:'total',l:'Total a pagar (Gs.)',t:'n'},{k:'cuota',l:'Valor de cada cuota (Gs.)',t:'n'},
+    {k:'met',l:'¿Cómo le entregás la plata?',t:'sel',o:[['E','💵 Efectivo'],['T','🏦 Transferencia']],v:lastMet()},
+    {k:'sd',l:'Cuota diaria: saltear domingos',t:'chk',v:true},
+    {k:'pre',l:'Ya lo entregué antes de usar la app (no descontar de la caja)',t:'chk',v:false},
+    {k:'nota',l:'Nota (opcional)',t:'s'}],r=>{
+    if(!r.cl&&!r.nn){toast('Elegí un cliente o escribí el nombre');return false}
+    if(!r.monto||!r.total||!r.cuota||!r.n){toast('Completá monto, cuotas y valor de cuota');return false}
+    if(r.cuota*(r.n-1)>=r.total&&r.n>1){toast('La cuota es demasiado alta para esa cantidad de cuotas');return false}
+    let cl=r.cl;if(!cl){cl='k'+uid();S.cl.push({id:cl,n:r.nn,tel:r.tel||''})}
+    S.cr.push({id:'r'+uid(),cl,monto:r.monto,pct:parseFloat(String(r.pct).replace(',','.'))||0,n:r.n,frec:r.frec,f0:r.f0,prim:r.prim,cuota:r.cuota,total:r.total,met:r.met,sd:r.sd,pre:r.pre,nota:r.nota,ts:Date.now()});
+    ls.s('crz_personal_lm',r.met);save();go('cre');toast('Crédito creado'+(r.pre?'':' · '+Gs(r.monto)+' descontados de '+MET[r.met].toLowerCase()))},
+  m=>{
+    const g=k=>m.querySelector('#f_'+k),n=k=>parseInt(String(g(k).value).replace(/\D/g,''))||0,set=(k,v)=>{g(k).value=fmtN(v)};
+    const pd=k=>{const x=g(k).value.match(/^(\d\d)\/(\d\d)\/(\d{4})$/);return x?`${x[3]}-${x[2]}-${x[1]}`:null};
+    g('pct').setAttribute('inputmode','decimal');
+    const calc=()=>{const mo=n('monto'),pc=parseFloat(String(g('pct').value).replace(',','.'))||0,nn=Math.max(n('n'),1),t=Math.round(mo*(1+pc/100));set('total',t);set('cuota',Math.round(t/nn/100)*100||t)};
+    const pr=()=>{const f=pd('f0');if(f)g('prim').value=fmt(primera(f,g('frec').value,g('sd').checked))};
+    ['monto','pct','n'].forEach(k=>g(k).addEventListener('input',calc));
+    g('total').addEventListener('input',()=>set('cuota',Math.round(n('total')/Math.max(n('n'),1)/100)*100||n('total')));
+    ['f0','frec','sd'].forEach(k=>{g(k).addEventListener('input',pr);g(k).addEventListener('change',pr)});
+    g('cl').addEventListener('change',()=>{const nw=!g('cl').value;g('nn').parentElement.style.display=nw?'':'none';g('tel').parentElement.style.display=nw?'':'none'});
+  });
+}
+function editCredito(id){
+  const c=cget(id),cl=clget(c.cl)||{n:'',tel:''};
+  openForm('Editar crédito',[
+    {k:'nn',l:'Nombre del cliente',t:'s',v:cl.n},{k:'tel',l:'WhatsApp del cliente',t:'s',v:cl.tel||''},
+    {k:'n',l:'Cantidad de cuotas',t:'n',v:c.n},{k:'frec',l:'Frecuencia',t:'sel',o:Object.keys(FREC).map(k=>[k,FREC[k][0]]),v:c.frec},
+    {k:'prim',l:'Fecha de la primera cuota',t:'d',v:c.prim},{k:'total',l:'Total a pagar (Gs.)',t:'n',v:c.total},{k:'cuota',l:'Valor de cada cuota (Gs.)',t:'n',v:c.cuota},
+    {k:'sd',l:'Cuota diaria: saltear domingos',t:'chk',v:c.sd},{k:'nota',l:'Nota',t:'s',v:c.nota||''}],r=>{
+    if(!r.nn||!r.total||!r.cuota||!r.n){toast('Completá los datos');return false}
+    if(r.cuota*(r.n-1)>=r.total&&r.n>1){toast('La cuota es demasiado alta para esa cantidad de cuotas');return false}
+    if(clget(c.cl)){clget(c.cl).n=r.nn;clget(c.cl).tel=r.tel}
+    Object.assign(c,{n:r.n,frec:r.frec,prim:r.prim,total:r.total,cuota:r.cuota,sd:r.sd,nota:r.nota});save();render();toast('Crédito actualizado')});
+}
+function delCredito(id){
+  const c=cget(id),np=S.pg.filter(p=>p.cr===id).length;
+  const m=modal(`<h3>🗑 Eliminar crédito</h3><div class="nt"><b>${esc(cnom(c))}</b> · ${Gs(c.monto)}<br><br>Se eliminan también sus ${np} pago(s), y la caja se recalcula sola (se devuelve el préstamo y se quitan los cobros).</div>
+  <div class="g2 mt"><button class="btn" id="dx">Cancelar</button><button class="big" id="do" style="padding:11px">Eliminar</button></div>`);
+  m.querySelector('#dx').onclick=()=>m.remove();
+  m.querySelector('#do').onclick=()=>{S.cr=S.cr.filter(x=>x.id!==id);S.pg=S.pg.filter(p=>p.cr!==id);if(!S.cr.some(x=>x.cl===c.cl))S.cl=S.cl.filter(x=>x.id!==c.cl);save();m.remove();NAVST.length=0;view='cre';render();toast('Crédito eliminado')};
+}
+function verCr(id){curCr=id;go('det')}
+/* ----- movimientos de caja ----- */
+function addMov(t){
+  const tit={ap:'Aporte de capital',rt:'Retiro',gs:'Gasto',dep:'Depositar efectivo en el banco',ext:'Extraer del banco a efectivo'}[t],tr=t==='dep'||t==='ext';
+  openForm(tit,[...(tr?[{t:'note',html:t==='dep'?'El efectivo baja y el banco sube por el mismo monto.':'El banco baja y el efectivo sube por el mismo monto.'}]:[]),
+    {k:'m',l:'Monto (Gs.)',t:'n'},{k:'f',l:'Fecha',t:'d',v:today()},
+    ...(tr?[]:[{k:'met',l:t==='ap'?'¿Dónde entra?':'¿De dónde sale?',t:'sel',o:[['E','💵 Efectivo'],['T','🏦 Banco']],v:'E'}]),
+    {k:'nota',l:'Nota (opcional)',t:'s'}],r=>{
+    if(!r.m){toast('Ingresá el monto');return false}
+    S.mv.push({id:uid(),f:r.f,t,m:r.m,met:r.met||'',nota:r.nota,ts:Date.now()});save();render();toast('Movimiento registrado')});
+}
+function saldoInicial(){
+  openForm('Saldo inicial',[{t:'note',html:'Cuánta plata tenés <b>hoy</b> antes de empezar a usar la app. Sirve de base para los saldos.'},
+    {k:'E',l:'Efectivo (Gs.)',t:'n',v:S.ini.E||0},{k:'B',l:'Banco (Gs.)',t:'n',v:S.ini.B||0}],r=>{S.ini={E:r.E,B:r.B};save();render();toast('Saldo inicial guardado')});
+}
+function conciliar(){
+  const c=cajas();
+  openForm('Conciliar con tu plata real',[{t:'note',html:`La app calcula <b>${Gs(c.E)}</b> en efectivo y <b>${Gs(c.B)}</b> en el banco. Contá el efectivo, mirá el saldo de tu cuenta y escribilos.`},
+    {k:'E',l:'Efectivo que tenés (Gs.)',t:'n',v:c.E},{k:'B',l:'Saldo real del banco (Gs.)',t:'n',v:c.B}],r=>{
+    const dE=r.E-c.E,dB=r.B-c.B,reg={id:uid(),f:today(),E:r.E,B:r.B,dE,dB};
+    if(!dE&&!dB){S.cc.push(reg);save();render();toast('✅ Todo cuadra: efectivo y banco coinciden');return}
+    const m=modal(`<h3>⚖️ Diferencia encontrada</h3><div class="nt">Efectivo: esperado ${Gs(c.E)} · real ${Gs(r.E)} → <b style="color:var(--${dE<0?'er':'ok'})">${dE>0?'+':''}${Gs(dE)}</b><br>Banco: esperado ${Gs(c.B)} · real ${Gs(r.B)} → <b style="color:var(--${dB<0?'er':'ok'})">${dB>0?'+':''}${Gs(dB)}</b><br><br>Revisá si falta cargar un pago, una transferencia o un gasto. Si no encontrás el motivo, podés registrar un ajuste para que la app quede igual a tu plata real.</div>
+    <button class="big" id="c1">Registrar ajuste</button><div class="g2 mt"><button class="btn" id="c2">Solo guardar el control</button><button class="btn" id="c3">Volver a revisar</button></div>`);
+    m.querySelector('#c1').onclick=()=>{[['E',dE],['T',dB]].forEach(([k,d])=>{if(d)S.mv.push({id:uid(),f:today(),t:'aj',m:d,met:k,nota:'Ajuste de conciliación',ts:Date.now()})});S.cc.push(reg);save();m.remove();render();toast('Ajuste registrado')};
+    m.querySelector('#c2').onclick=()=>{S.cc.push(reg);save();m.remove();render();toast('Control guardado')};
+    m.querySelector('#c3').onclick=()=>m.remove();
+  });
+}
+/* ===== WhatsApp ===== */
+function waNum(t){let n=(t||'').replace(/\D/g,'');if(!n)return '';if(n.startsWith('0'))n='595'+n.slice(1);return n}
+function waOpen(txt,tel){window.open('https://wa.me/'+waNum(tel)+'?text='+encodeURIComponent(txt),'_blank')}
+const trLine=()=>S.cfg.tr?`\n\n💳 Para pagar por transferencia:\n${S.cfg.tr}`:'';
+function msgEstado(c){
+  const e=est(c);
+  return `📋 *Estado de cuenta*\nCliente: ${cnom(c)}\n\n💰 Préstamo: ${Gs(c.monto)} (entregado el ${fmt(c.f0)})\n📅 Plan: ${c.n} cuota${c.n>1?'s':''} ${FREC[c.frec][1]}${c.n>1?'s':''} de ${Gs(c.cuota)}\n🧾 Total a pagar: ${Gs(c.total)}\n\n✅ Cuotas pagadas: ${e.nOk} de ${c.n}\n💵 Pagado: ${Gs(e.pag)}\n📌 Saldo pendiente: ${Gs(e.saldo)}`+
+  (e.saldado?'\n\n🎉 ¡Crédito totalmente pagado! Gracias.':e.nVenc?`\n\n⚠️ Cuotas vencidas: ${e.nVenc} (${Gs(e.vencido)})`+(e.prox?`\n⏭ Próxima cuota: ${fmt(e.prox.f)} · ${Gs(e.prox.m-e.prox.pag)}`:''):e.prox?`\n\n⏭ Próxima cuota: ${fmt(e.prox.f)} · ${Gs(e.prox.m-e.prox.pag)}`:'')+trLine()+`\n\nGenerado el ${fmt(today())}`;
+}
+function msgCrono(c){
+  const e=est(c),ic={ok:'✅',venc:'❌',hoy:'🔔',pend:'⏳'};
+  return `📅 *Detalle de cuotas*\nCliente: ${cnom(c)}\nTotal ${Gs(c.total)} · Saldo ${Gs(e.saldo)}\n\n`+e.q.map(x=>`${ic[x.st]} ${x.k}. ${fmt(x.f).slice(0,5)}/${x.f.slice(2,4)} · ${Gs(x.m)}${x.st!=='ok'&&x.pag>0?' (pagó '+Gs(x.pag)+')':''}`).join('\n')+`\n\n✅ pagada · ❌ vencida · 🔔 hoy · ⏳ pendiente`+trLine();
+}
+function waDlg(c,tipo){
+  const cl=clget(c.cl)||{},txt=tipo==='crono'?msgCrono(c):msgEstado(c);
+  const m=modal(`<h3>📲 Enviar por WhatsApp</h3><label class="lb">WhatsApp (si lo dejás vacío elegís el contacto)<input id="wt" inputmode="tel" placeholder="0981 123 456" value="${esc(cl.tel||'')}"></label>
+  <label class="lb mt">Mensaje (podés editarlo)<textarea id="wm" rows="12" style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit">${esc(txt)}</textarea></label>
+  <div class="g2 mt"><button class="btn" id="wc">Copiar</button><button class="big" id="ws" style="padding:11px">Enviar</button></div><button class="btn mt" id="wx" style="width:100%">Cerrar</button>`);
+  const val=()=>m.querySelector('#wm').value;
+  m.querySelector('#ws').onclick=()=>waOpen(val(),m.querySelector('#wt').value);
+  m.querySelector('#wc').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(val()).then(()=>toast('Mensaje copiado'),()=>toast('No se pudo copiar'))};
+  m.querySelector('#wx').onclick=()=>m.remove();
+}
+/* ===== Vistas ===== */
+const chipE=(c,e)=>e.saldado?['Saldado','c-ok']:e.nVenc?[`Atraso ${e.atraso} día${e.atraso>1?'s':''}`,'c-no']:e.prox&&e.prox.f===today()?['Vence hoy','c-pe']:['Al día','c-ok'];
+function filaCuota(c,e,tag){
+  const x=e.prox;if(!x)return '';
+  return `<div class="row" onclick="verCr('${c.id}')"><div class="n"><b>${esc(cnom(c))}</b><small>Cuota ${x.k}/${c.n} · ${fmt(x.f)}${e.atraso?' · atraso '+e.atraso+' d':''}</small></div><b>${Gs(tag==='venc'?e.vencido:x.m-x.pag)}</b><button class="btn sm cob" onclick="event.stopPropagation();cobrar('${c.id}',${tag==='venc'?e.vencido:x.m-x.pag})">Cobrar</button></div>`;
+}
+function vIni(){
+  const cj=cajas(),L=S.cr.map(c=>({c,e:est(c)})),vivos=L.filter(x=>!x.e.saldado),t=today();
+  const atr=vivos.filter(x=>x.e.nVenc).sort((a,b)=>b.e.atraso-a.e.atraso),hoy=vivos.filter(x=>!x.e.nVenc&&x.e.prox&&x.e.prox.f===t),
+    prox=vivos.filter(x=>!x.e.nVenc&&x.e.prox&&x.e.prox.f>t&&x.e.prox.f<=addD(t,7)).sort((a,b)=>a.e.prox.f.localeCompare(b.e.prox.f));
+  const porCobrar=sumA(vivos,x=>x.e.saldo),cal=sumA(vivos,x=>x.e.capCalle),ganado=sumA(L,x=>x.e.interesCob);
+  let h='';
+  if(!S.cr.length)h+=`<div class="card" style="border-color:var(--pr)"><h3>👋 Para empezar</h3><div class="nt">1. En <b>Caja</b> cargá tu saldo inicial (efectivo y banco).<br>2. En <b>Créditos</b> agregá tu primer crédito.<br>3. Registrá cada pago indicando si fue en efectivo o por transferencia.</div><div class="g2"><button class="btn" onclick="go('caja')">Ir a Caja</button><button class="big" style="padding:11px" onclick="nuevoCredito()">＋ Nuevo crédito</button></div></div>`;
+  h+=`${bannerInstalar()}<div class="card"><div class="kg"><div><small>💵 Efectivo</small><b>${Gs(cj.E)}</b></div><div><small>🏦 Banco</small><b>${Gs(cj.B)}</b></div><div><small>Total disponible</small><b>${Gs(cj.E+cj.B)}</b></div><div><small>Por cobrar</small><b>${Gs(porCobrar)}</b></div></div>
+  <div class="kg mt"><div><small>Capital en la calle</small><b>${Gs(cal)}</b></div><div><small>Intereses cobrados</small><b>${Gs(ganado)}</b></div></div></div>`;
+  const blk=(tit,arr,tag)=>arr.length?`<div class="card"><h3>${tit} (${arr.length})</h3>${arr.map(x=>filaCuota(x.c,x.e,tag)).join('')}</div>`:'';
+  h+=blk('⚠️ Con atraso',atr,'venc')+blk('🔔 Vencen hoy',hoy,'')+blk('📆 Próximos 7 días',prox,'');
+  if(S.cr.length&&!atr.length&&!hoy.length&&!prox.length)h+=`<div class="card sp">Sin cuotas para esta semana. 🎉</div>`;
+  return h;
+}
+let cf={q:'',f:'act'};
+function vCre(){
+  const chip=(k,t)=>`<button class="btn sm" style="${cf.f===k?'background:var(--pr);color:#fff;border-color:var(--pr)':''}" onclick="cf.f='${k}';render()">${t}</button>`;
+  return `<div class="card"><div class="kpi"><div><small>Créditos activos</small><b>${S.cr.filter(c=>!est(c).saldado).length}</b></div><div><small>Clientes</small><b>${S.cl.length}</b></div></div><button class="big mt" onclick="nuevoCredito()">＋ Nuevo crédito</button></div>
+  <div class="card"><input placeholder="Buscar cliente…" value="${esc(cf.q)}" oninput="cf.q=this.value;document.getElementById('clist').innerHTML=listaCre()"><div class="chips mt">${chip('act','Activos')}${chip('atr','Con atraso')}${chip('sal','Saldados')}${chip('todos','Todos')}</div></div><div id="clist">${listaCre()}</div>`;
+}
+function listaCre(){
+  let L=S.cr.map(c=>({c,e:est(c)})).filter(x=>cnom(x.c).toLowerCase().includes(cf.q.toLowerCase()));
+  if(cf.f==='act')L=L.filter(x=>!x.e.saldado);else if(cf.f==='atr')L=L.filter(x=>x.e.nVenc);else if(cf.f==='sal')L=L.filter(x=>x.e.saldado);
+  L.sort((a,b)=>b.e.atraso-a.e.atraso||(a.e.prox?a.e.prox.f:'9').localeCompare(b.e.prox?b.e.prox.f:'9'));
+  return L.map(({c,e})=>{const ch=chipE(c,e),pc=c.total?Math.min(100,Math.round(e.pag/c.total*100)):0;
+    return `<div class="card" onclick="verCr('${c.id}')" style="cursor:pointer"><div class="row" style="border:0;padding:0"><div class="n"><b>${esc(cnom(c))}</b><small>${Gs(c.monto)} · ${c.n} cuota${c.n>1?'s':''} ${FREC[c.frec][1]}${c.n>1?'s':''}${e.prox&&!e.saldado?' · próx. '+fmt(e.prox.f):''}</small></div><span class="chip ${ch[1]}">${ch[0]}</span></div>
+    <div class="bar"><i style="width:${pc}%"></i></div><div class="sp"><span>Pagado ${Gs(e.pag)}</span><span>Saldo ${Gs(e.saldo)}</span></div></div>`}).join('')||'<div class="card sp">No hay créditos para mostrar.</div>';
+}
+function vDet(){
+  const c=cget(curCr);if(!c)return '<div class="card sp">Crédito no encontrado.</div>';
+  const e=est(c),ch=chipE(c,e),pc=c.total?Math.min(100,Math.round(e.pag/c.total*100)):0,ps=S.pg.filter(p=>p.cr===c.id).sort((a,b)=>b.f.localeCompare(a.f)||(b.ts||0)-(a.ts||0));
+  const stI={ok:['✅','Pagada','c-ok'],venc:['⚠️','Vencida','c-no'],hoy:['🔔','Hoy','c-pe'],pend:['⏳','Pendiente','c-pe']};
+  const pE=sumA(ps.filter(p=>p.met==='E'),p=>p.m),pT=sumA(ps.filter(p=>p.met==='T'),p=>p.m);
+  return `<div class="card"><div class="row" style="border:0;padding:0"><div class="n"><b style="font-size:18px">${esc(cnom(c))}</b><small>Entregado el ${fmt(c.f0)} · ${MIC[c.met]} ${MET[c.met]}${c.pre?' · previo a la app':''}</small></div><span class="chip ${ch[1]}">${ch[0]}</span></div>
+  <div class="bar"><i style="width:${pc}%"></i></div>
+  <div class="kg"><div><small>Prestado</small><b>${Gs(c.monto)}</b></div><div><small>Total a pagar</small><b>${Gs(c.total)}</b></div><div><small>Pagado</small><b>${Gs(e.pag)}</b></div><div><small>Saldo</small><b>${Gs(e.saldo)}</b></div></div>
+  <div class="sp mt"><span>${c.n} cuota${c.n>1?'s':''} ${FREC[c.frec][1]}${c.n>1?'s':''} de ${Gs(c.cuota)} · interés ${c.pct||0}%</span><span>${e.nOk}/${c.n}</span></div>
+  ${e.nVenc?`<div class="sun mt" style="background:var(--erb);color:var(--er)">⚠️ ${e.nVenc} cuota${e.nVenc>1?'s':''} vencida${e.nVenc>1?'s':''} por ${Gs(e.vencido)}</div>`:''}
+  ${c.nota?`<div class="nt mt">📝 ${esc(c.nota)}</div>`:''}
+  <button class="big mt" onclick="cobrar('${c.id}')" ${e.saldado?'disabled':''}>💵 Registrar pago</button>
+  <div class="g2 mt"><button class="btn cob" onclick="waDlg(cget('${c.id}'),'estado')">📲 Estado de cuenta</button><button class="btn cob" onclick="waDlg(cget('${c.id}'),'crono')">📅 Detalle de cuotas</button></div>
+  <div class="g2" style="margin-top:6px"><button class="btn" onclick="editCredito('${c.id}')">✏️ Editar</button><button class="btn rev" onclick="delCredito('${c.id}')">🗑 Eliminar</button></div></div>
+  <div class="card"><h3>Pagos recibidos (${ps.length})</h3>${ps.length?`<div class="sp" style="margin-bottom:6px"><span>💵 Efectivo ${Gs(pE)}</span><span>🏦 Transf. ${Gs(pT)}</span></div>`:''}
+  ${ps.map(p=>`<div class="row"><div class="n"><b>${fmt(p.f)}</b><small>${MIC[p.met]} ${MET[p.met]}${p.nota?' · '+esc(p.nota):''}</small></div><b>${Gs(p.m)}</b><button class="x" onclick="delPago('${p.id}')">✕</button></div>`).join('')||'<div class="sp">Todavía no hay pagos.</div>'}</div>
+  <div class="card"><details ${c.n<=12?'open':''}><summary>Cronograma de cuotas</summary><div class="mt">${e.q.map(x=>{const s=stI[x.st];return `<div class="row"><div class="n"><b>${x.k}. ${fmt(x.f)}</b><small>${DIAS[dt(x.f).getDay()]}${x.st!=='ok'&&x.pag>0?' · pagó '+Gs(x.pag):''}</small></div><b>${Gs(x.m)}</b><span class="chip ${s[2]}" style="margin-left:8px">${s[0]} ${s[1]}</span></div>`}).join('')}</div></details></div>`;
+}
+function vCaja(){
+  const cj=cajas(),L=ledger(),mes=today().slice(0,7),pm=S.pg.filter(p=>p.f.startsWith(mes));
+  const lastC=S.cc.length?S.cc[S.cc.length-1]:null;
+  const lim=window._lim||40;
+  return `<div class="card"><div class="kg"><div><small>💵 Efectivo</small><b>${Gs(cj.E)}</b></div><div><small>🏦 Banco</small><b>${Gs(cj.B)}</b></div></div>
+  <div class="sp mt"><span>Total disponible</span><b style="color:var(--tx)">${Gs(cj.E+cj.B)}</b></div>
+  <button class="big mt" onclick="conciliar()">⚖️ Conciliar con mi plata real</button>
+  <div class="sp mt">${lastC?`Último control: ${fmt(lastC.f)} · ${lastC.dE||lastC.dB?'diferencia '+Gs(lastC.dE)+' / '+Gs(lastC.dB):'todo cuadraba ✓'}`:'Todavía no hiciste ningún control.'}</div></div>
+  <div class="card"><h3>Cobrado este mes</h3><div class="kg"><div><small>💵 En efectivo</small><b>${Gs(sumA(pm.filter(p=>p.met==='E'),p=>p.m))}</b></div><div><small>🏦 Por transferencia</small><b>${Gs(sumA(pm.filter(p=>p.met==='T'),p=>p.m))}</b></div></div></div>
+  <div class="card"><h3>Movimientos</h3><div class="g2"><button class="btn" onclick="addMov('dep')">🏦 Depositar efectivo</button><button class="btn" onclick="addMov('ext')">💵 Extraer del banco</button></div>
+  <div class="g3" style="margin-top:6px"><button class="btn" onclick="addMov('ap')">＋ Aporte</button><button class="btn" onclick="addMov('rt')">− Retiro</button><button class="btn" onclick="addMov('gs')">🧾 Gasto</button></div>
+  <button class="btn mt" style="width:100%" onclick="saldoInicial()">⚙️ Saldo inicial (hoy: ${Gs(S.ini.E||0)} + ${Gs(S.ini.B||0)})</button></div>
+  <div class="card"><div class="row" style="border:0;padding:0 0 6px"><h3 style="flex:1;margin:0">Historial de caja</h3><button class="btn sm" onclick="exportarCSV()">⬇ CSV</button></div>
+  ${L.slice(0,lim).map(x=>{const d=(v,k)=>v?`<span style="color:var(--${v>0?'ok':'er'});font-weight:700">${v>0?'+':''}${Gs(v)} ${k}</span>`:'';
+    return `<div class="row"><div class="n"><b style="font-weight:600">${esc(x.txt)}</b><small>${fmt(x.f)}${x.met?' · '+MIC[x.met]+' '+MET[x.met]:''}</small></div><div style="text-align:right;font-size:13px;display:flex;flex-direction:column">${d(x.dE,'💵')}${d(x.dB,'🏦')}</div>${x.k==='mv'?`<button class="x" onclick="delMov('${x.id}')">✕</button>`:x.k==='pg'?`<button class="x" onclick="delPago('${x.id}')">✕</button>`:'<span style="width:22px"></span>'}</div>`}).join('')||'<div class="sp">Sin movimientos todavía.</div>'}
+  ${L.length>lim?`<button class="btn mt" style="width:100%" onclick="window._lim=(window._lim||40)+40;render()">Ver más</button>`:''}</div>`;
+}
+function exportarCSV(){
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"',rows=[['Fecha','Detalle','Método','Efectivo','Banco'].map(q).join(',')];
+  ledger().forEach(x=>rows.push([q(fmt(x.f)),q(x.txt),q(x.met?MET[x.met]:'Traspaso'),x.dE,x.dB].join(',')));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv'}));a.download='creditos-caja-'+today()+'.csv';a.click();
+}
+function exportar(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='crz-personal-'+today()+'.json';a.click()}
+function importar(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.cr||!d.pg)throw 0;S=d;load2();save();render();toast('Respaldo importado')}catch(e){toast('Archivo no válido')}};r.readAsText(f)}
+function load2(){const d=seed();for(const k in d)if(S[k]===undefined)S[k]=d[k]}
+function cardTr(){return `<div class="card"><h3>💳 Mis datos para transferencias</h3><div class="nt" style="margin-bottom:6px">Se agregan al final de los mensajes de WhatsApp (por ejemplo: banco, alias o cuenta y titular).</div><textarea rows="3" style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit" placeholder="Banco · Alias/N.º de cuenta · Titular · CI" onchange="S.cfg.tr=this.value.trim();save();toast('Datos guardados')">${esc(S.cfg.tr||'')}</textarea></div>`}
+function vAj(){
+  const lb=lastB(),ask=ls.g(K_ASK)!=='0';
+  return `${instalarCard()}${cardTema()}${cardTr()}${pinCard()}<div class="card"><h3>☁️ Respaldo en Google Drive</h3>
+  <div class="sp">Último respaldo: <b class="${lb===today()?'ok':''}">${lb?fmt(lb)+(lb===today()?' (hoy ✓)':''):'nunca'}</b></div>
+  <label class="chk" style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" style="width:auto" ${ask?'checked':''} onchange="toggleAsk(this.checked)"> Preguntar una vez al día al abrir la app</label>
+  <div class="g2"><button class="big" style="padding:12px;font-size:15px" onclick="backupDrive()">Respaldar ahora</button><button class="btn" onclick="restoreDrive()">Restaurar de Drive</button></div>
+  <details class="mt"><summary>Conectar mi Google Drive (una sola vez)</summary>
+  <div class="sp mt">ID de cliente de Google (el mismo que usás en las otras apps):</div><input id="cid" class="mt" placeholder="xxxx.apps.googleusercontent.com" value="${gcid()}" onchange="saveCid(this.value)">
+  <div class="nt mt">Si ya lo cargaste en CRz SANANT o VILLA con la misma dirección web, pegalo acá una sola vez. La app solo ve el archivo que ella misma crea.</div></details></div>
+  <div class="card"><h3>Respaldo en archivo</h3><div class="g2"><button class="btn" onclick="exportar()">⬇ Exportar</button><button class="btn" onclick="$('#imp').click()">⬆ Importar</button></div>
+  <input type="file" id="imp" accept=".json" class="hid" onchange="importar(this.files[0])"></div>`;
+}
+const TABS=[['ini','🏠','Inicio'],['cre','💳','Créditos'],['caja','🏦','Caja'],['aj','⚙️','Ajustes']];
+function render(){
+  $('#sub').textContent=DIAS[new Date().getDay()]+' '+fmt(today());$('#bk').classList.toggle('hid',!NAVST.length);
+  $('#app').innerHTML={ini:vIni,cre:vCre,det:vDet,caja:vCaja,aj:vAj}[view]();
+  const on=view==='det'?'cre':view;
+  $('#tabs').innerHTML=TABS.map(t=>`<button class="${t[0]===on?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('');
+}
+load();render();if(ls.g(K_PIN))lock(()=>setTimeout(askBackup,400));else setTimeout(askBackup,700);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+</script>
+</body>
+</html>
